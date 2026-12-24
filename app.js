@@ -4,7 +4,8 @@ const BILLS=[['Student Welfare Fund Act',20,4,8,0],['Campus Cleanliness Act',10,
 ['Barangay Restoration Act',10,1,1,-3,'Art. III §6 abolishes barangays'],['Faculty Discipline Transfer Act',0,2,0,-6,'Art. I §7 reserves discipline to the school'],['Indefinite Emergency Act',0,-10,0,-8,'Art. XIV §2 forbids indefinite suspension']];
 let S,tab='Office',roll='';
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let past=[],last=S?JSON.stringify(S):null;
+function save(){const now=JSON.stringify(S);if(last&&now!==last)past=[...past.slice(-9),last];last=now;try{localStorage.setItem(KEY,now)}catch(e){}}
 const log=t=>S.log.unshift(`Week ${S.week}: ${t}`);
 // Art. XIII §13
 const boardSize=n=>n>=36?10:n>=26?8:6;
@@ -31,7 +32,7 @@ veto(){const ok=congress(r=>r.y>=Math.ceil(r.n*2/3));log(`Veto of ${S.bill[0]} $
 week(){if(S.bill)return alert('Act on the pending bill first.');S.week++;roll='';S.funds+=12;S.welfare-=3;S.trust-=2;
 for(const l of S.laws)if(l.b[5]&&!l.struck&&Math.random()<.7){l.struck=true;S.trust-=5;log(`Supreme Student Court voids ${l.b[0]}: ${l.b[5]}.`)}
 const ev=[['A successful school fair lifts morale',4,3,1],['Audit finds missing receipts',-7,0,-3],['Heavy rains disrupt classes',0,-5,-4],['Public consultation goes well',5,0,2],['A quiet week',0,0,0]][R(5)];
-S.trust+=ev[1];S.welfare+=ev[2];S.stab+=ev[3];log(ev[0]+'.');if(S.week%10==0)elect()},
+S.trust+=ev[1];S.welfare+=ev[2];S.stab+=ev[3];log(ev[0]+'.');if(S.week%(S.term||10)==0)elect()},
 address(){if(S.funds<5)return;S.funds-=5;S.trust+=4;log('President delivers a State of the Republic Address.')},
 emergency(){const s=vote(S.sen,0),h=vote(S.house,0),end=s.y<s.n/2&&h.y<h.n/2;S.funds-=15;S.stab+=end?0:10;S.trust-=4;log(end?'Congress terminates the emergency declaration.':'Emergency declared under congressional oversight.')},
 impeach(){const h=vote(S.house,(40-S.trust)/50-.3);roll=dots('House vote to impeach',h);if(h.y<=h.n/2)return log('Impeachment complaint fails in the House.');

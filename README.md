@@ -12,3 +12,6 @@ Funds are game points, not school money.
 
 ## Student data
 Rosters are saved only in the browser that typed them. Do not commit real student names to a public repository.
+
+## DepEd basis
+Loosely modelled on the Interim Guidelines of the Learner Government Program (officers, adviser, COMEA). It is not an official DepEd tool. Check the current memo and your school rules.

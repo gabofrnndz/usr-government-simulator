@@ -10,3 +10,8 @@ section{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 td,th{padding:4px 10px;text-align:left;border-bottom:1px solid var(--line)}b.step{color:var(--sea);text-decoration:underline}
 .seats{display:flex;flex-wrap:wrap;gap:4px}.seats i{width:14px;height:14px;border-radius:50%;background:#a4243b}.seats i.y{background:#1b7a5a}
 svg{max-width:420px;width:100%;display:block}
+.paper{background:#fff;color:#000;font:12pt/1.45 "Times New Roman",serif;max-width:190mm;margin:auto;padding:18px;border:1px solid var(--line);overflow-x:auto}
+.paper h2,.paper h3{font-family:inherit;text-align:center}.paper table{width:100%;border-collapse:collapse}.paper td,.paper th{border:1px solid #000}
+.sign{display:inline-block;min-width:44%;margin:30px 2% 0;border-top:1px solid #000;text-align:center}
+@page{size:A4;margin:16mm}@media print{header,nav,.noprint{display:none!important}body{background:#fff}main{padding:0}.paper{border:0;padding:0}}
+.pair{display:flex;flex-wrap:wrap;gap:4px}.pair input,.pair select{margin:0;min-width:0}.pair input{width:11em}.pair input.short{width:5em}label input,label select{display:block}
