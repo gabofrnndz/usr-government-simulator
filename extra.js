@@ -5,10 +5,10 @@ let timer=null,sel=null;
 const nm=()=>FIRST[R(12)]+' '+LAST[R(8)];
 function fill(){if(!S)return;S.day??=0;for(const p of S.provinces){p.gov??=nm();p.vg??=nm()}}
 elect=()=>{S.h=hamilton(S.provinces.map(p=>p.enr),S.nh||25);
-const c=Array.from({length:Math.ceil((S.ns||12)*1.5)},(_,i)=>{const p=i%S.parties.length;return{n:nm(),p,v:0}});let reg=0,cast=0;c.splice(0,0,...senateRunners());c.length=Math.max(senateRunners().length,Math.ceil((S.ns||12)*1.5));
-for(const pr of S.provinces){const t=Math.round(pr.enr*(.6+Math.random()*.35));reg+=pr.enr;cast+=t;for(const x of c)x.v+=Math.max(0,Math.min(t,R(t+1)+(x.p?0:Math.round(t*(S.trust-50)/100))))}
-c.sort((a,b)=>b.v-a.v);S.ret={c,reg,cast};S.sen=c.slice(0,S.ns||12).map(x=>x.p);
-S.house=S.h.flatMap(n=>Array.from({length:n},()=>Math.random()<S.trust/120?0:1+R(S.parties.length-1)));seatStudents(c);log('COMEA proclaims the election winners.')};
+const c=Array.from({length:Math.ceil((S.ns||12)*1.5)},(_,i)=>{const p=i%S.parties.length;return{n:nm(),p,v:0}});let reg=0,cast=0;const by=[];c.splice(0,0,...senateRunners());c.length=Math.max(senateRunners().length,Math.ceil((S.ns||12)*1.5));
+for(const pr of S.provinces){const t=Math.round(pr.enr*(.6+Math.random()*.35));reg+=pr.enr;cast+=t;by.push([pr.name,pr.enr,t,Math.round(t/pr.enr*100)+'%']);for(const x of c)x.v+=Math.max(0,Math.min(t,R(t+1)+(x.p?0:Math.round(t*(S.trust-50+(S.camp||0)*5)/100))))}
+c.sort((a,b)=>b.v-a.v);S.ret={c,reg,cast,by};S.sen=c.slice(0,S.ns||12).map(x=>x.p);
+S.house=S.h.flatMap(n=>Array.from({length:n},()=>Math.random()<(S.trust+(S.camp||0)*5)/120?0:1+R(S.parties.length-1)));seatStudents(c);log('COMEA proclaims the election winners.')};
 const week0=act.week,sign0=act.sign,veto0=act.veto;
 act.file=i=>{S.bill=BILLS[i];S.stage=0;roll='';log(`${S.bill[0]} is referred to committee.`)};
 act.next=()=>{const s=S.stage;if(s>=4)return;if(s==2||s==3){const r=vote(s==2?S.house:S.sen,(S.bill[2]+S.bill[3])/60);roll=dots(STAGES[s],r);

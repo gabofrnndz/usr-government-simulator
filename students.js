@@ -9,7 +9,7 @@ const win=(s,pos)=>{if(s.pos=='Governor')S.provinces.find(p=>p.roster?.includes(
 for(const x of c.slice(0,S.ns||12)){const s=all.find(s=>s.id==x.id);if(s)win(s,'Senator')}
 let k=0;S.provinces.forEach((p,i)=>{const rank=r=>(p.roster||[]).filter(s=>s.run==r).map(s=>[s,Math.random()+(s.party?0:(S.trust-50)/100)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 rank('House').slice(0,S.h[i]).forEach((s,j)=>{win(s,'Representative');S.house[k+j]=s.party});k+=S.h[i];
-rank('Board').slice(0,boardSize(p.enr)).forEach(s=>win(s,'Board Member'))});
+p.res=boardSplit(p).map((n,d)=>{const w=rank('Board').filter(s=>(s.dist||0)==d).slice(0,n);w.forEach(s=>win(s,'Board Member'));return w.map(s=>s.n)})});
 for(const s of all)s.run=''}
 function addStudents(){const p=S.provinces[sec];p.roster??=[];const names=$('#names').value.split('\n').map(x=>x.trim().slice(0,60)).filter(x=>x);
 for(const n of names)if(!p.roster.some(s=>s.n.toLowerCase()==n.toLowerCase()))p.roster.push({id:Date.now()+'-'+R(1e9),n,pos:'',run:'',res:'',party:0});
