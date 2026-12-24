@@ -6,6 +6,9 @@ Fictional classroom simulation. Runs on plain HTML, CSS and JavaScript; no build
 2. Settings > Pages > Deploy from a branch > main > / (root).
 
 ## Simulation assumptions (not set by the constitution)
-12 senators, 25 House seats, ordinary majority to pass bills and impeach, two-thirds to convict,
+Senate and House sizes chosen at setup, ordinary majority to pass bills and impeach, two-thirds to convict,
 election every 10 weeks, and invented funds, scores, events and bills.
 Funds are game points, not school money.
+
+## Student data
+Rosters are saved only in the browser that typed them. Do not commit real student names to a public repository.

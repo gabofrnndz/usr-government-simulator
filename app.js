@@ -36,8 +36,8 @@ address(){if(S.funds<5)return;S.funds-=5;S.trust+=4;log('President delivers a St
 emergency(){const s=vote(S.sen,0),h=vote(S.house,0),end=s.y<s.n/2&&h.y<h.n/2;S.funds-=15;S.stab+=end?0:10;S.trust-=4;log(end?'Congress terminates the emergency declaration.':'Emergency declared under congressional oversight.')},
 impeach(){const h=vote(S.house,(40-S.trust)/50-.3);roll=dots('House vote to impeach',h);if(h.y<=h.n/2)return log('Impeachment complaint fails in the House.');
 const s=vote(S.sen,(40-S.trust)/50-.3);roll+=dots('Senate trial vote to convict',s);
-if(s.y>=8){log(`${S.pres} is removed. ${S.vp} succeeds (Art. V §3).`);S.pres=S.vp;S.vp='New SSLG Vice President';S.trust=50}else log('The Senate acquits the President.')},
-amend(){const ok=vote(S.house,.05),ok2=vote(S.sen,.05);const pass=ok.y>=ok.n*2/3&&ok2.y>=8;roll=dots('House proposal',ok)+dots('Senate proposal',ok2);
+if(s.y>=Math.ceil(s.n*2/3)){log(`${S.pres} is removed. ${S.vp} succeeds (Art. V §3).`);S.pres=S.vp;S.vp='New SSLG Vice President';S.trust=50}else log('The Senate acquits the President.')},
+amend(){const ok=vote(S.house,.05),ok2=vote(S.sen,.05);const pass=ok.y>=ok.n*2/3&&ok2.y>=Math.ceil(ok2.n*2/3);roll=dots('House proposal',ok)+dots('Senate proposal',ok2);
 if(!pass)return log('Amendment proposal lacks two-thirds.');const y=30+S.trust/2+R(21)-10;
 if(y<=50)return log(`Referendum rejects the amendment (${y.toFixed(0)}% yes).`);
 log(confirm('Ratified by referendum. Does the school administration approve?')?'Amendment approved and in effect.':'School withholds approval; amendment does not take effect.')},
@@ -53,7 +53,7 @@ Congress:()=>`<section><h2>${S.bill?'On your desk: '+S.bill[0]:'File a bill'}</h
 Provinces:()=>`<section><h2>Provinces and boards</h2>${table(['Province','Enrollment','Board','District seats','House seats'],S.provinces.map((p,i)=>{const pop=Array.from({length:p.d},(_,k)=>Math.floor(p.enr/p.d)+(k<p.enr%p.d?1:0));return[p.name,`<input type="number" min="1" max="60" value="${p.enr}" onchange="edit(${i},'enr',this.value)" style="width:5em">`,boardSize(p.enr),`<select onchange="edit(${i},'d',this.value)">${[2,3,4].map(n=>`<option ${n==p.d?'selected':''}>${n}</option>`).join('')}</select> ${hamilton(pop,boardSize(p.enr)).join(' / ')}`,S.h[i]]}))}<p>Enrollment changes reapportion the 25 House seats at the next election.</p></section>`,
 Gazette:()=>`<section><h2>Laws</h2>${S.laws.map(l=>`${l.b[0]}, week ${l.week}${l.struck?' (voided)':''}`).join('<br>')||'No laws yet. File a bill in Congress.'}</section><section><h2>Record</h2>${S.log.map(esc).join('<br>')}</section>`};
 function edit(i,k,v){S.provinces[i][k]=Math.max(k=='d'?2:1,Math.min(60,parseInt(v)||1));save();render()}
-const el0=()=>S.h=hamilton(S.provinces.map(p=>p.enr),25);
+const el0=()=>S.h=hamilton(S.provinces.map(p=>p.enr),S.nh||25);
 const baseElect=elect;elect=()=>{el0();baseElect()};
 function render(){$('#nav').innerHTML='';$('#stats').innerHTML='';$('#who').textContent='';
 if(!S){$('#view').innerHTML=`<section><h2>Take office</h2><form id="f"><input name="pres" placeholder="President's name"><input name="vp" placeholder="Vice President's name"><input name="party" placeholder="Your party"><button>Start term</button></form></section>`;
